@@ -1,0 +1,21 @@
+<div class="toast-wrapper">
+    <div class="toast" *ngFor="let toast of toasts" [ngClass]="toast.type">
+    <div class="side-bar" [ngClass]="toast.type"></div>
+    <div class="toast-content">
+        <div class="icon">
+            <i *ngIf="toast.type === 'success'" class="fas fa-check" style=" color: #c3e6cb; font-size: 15px;"></i>
+            <i *ngIf="toast.type === 'error'" class="fas fa-times" style="color:#f5c6cb; font-size: 15px;"></i>
+            <i *ngIf="toast.type === 'info'" class="fas fa-info" style="color: #bee5eb; font-size: 15px;"></i>
+            <i *ngIf="toast.type === 'warning'" class="fas fa-exclamation-triangle" style="color: #ffe08a; font-size: 15px;"></i>
+        </div>
+        <div class="message">{{ toast.message }}</div>
+    </div>
+    <div class="progress-bar" [ngStyle]="{
+        'animation-duration.ms': toast.duration,
+        'background-color': toast.type === 'success' ? '#c3e6cb' :
+                           toast.type === 'error' ? '#f5c6cb' :
+                           toast.type === 'warning' ? '#ffe08a':
+                           '#bee5eb'}">
+      </div>
+    </div>
+</div>

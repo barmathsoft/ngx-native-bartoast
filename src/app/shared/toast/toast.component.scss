@@ -1,0 +1,87 @@
+.toast-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    z-index: 1000;
+  }
+  
+  .toast {
+    display: flex;
+    position: relative;
+    background: white;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  .side-bar {
+    width: 6px;
+  }
+  
+  .side-bar.success {
+    background-color: #4caf50;
+  }
+  .side-bar.error {
+    background-color: #f44336;
+  }
+  .side-bar.info {
+    background-color: #2196f3;
+  }
+  .side-bar.warning{
+    background-color: #ffe08a;
+  }
+  
+  .toast-content {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+  
+  .icon {
+    margin-right: 8px;
+    font-size: 18px;
+  }
+  
+  .message {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: Roboto, Arial, sans-serif;
+    line-height: 1.4;
+  }
+  
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 4px;
+    width: 100%;
+    animation-name: shrink;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  
+  @keyframes shrink {
+    from {
+      width: 100%;
+    }
+    to {
+      width: 0%;
+    }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
